@@ -1,34 +1,22 @@
-function contar() {
-    // pega os dados digitados nos espaços
-    let inicio = document.getElementById('textoInicio')
-    let fim = document.getElementById('textoFim')
-    let passo = document.getElementById('textoPasso')
-    let resultado = document.getElementById('resultado')
-
-    //verifica se foi digitado dados nos espaços
-    if ( inicio.value.length == 0 || fim.value.length == 0 || passo.value.length == 0 ){
-        window.alert('ERROR = dados inesistentes!')
-    } else{
-        //quando é digitado os dados corretamente esse else será executado
-        resultado.innerHTML = 'contando... <br>'
-        let i = Number(inicio.value);
-        let f = Number(fim.value);
-        let p = Number(passo.value)
-        if (p <= 0){
-            window.alert('[ERROR] passo invalido! considerando passo 1!')
-            p = 1;
+function tabuada(){
+    //declaração de variaveis
+    let numero = document.getElementById('numero');
+    let gerar = document.getElementById('criaTabuada');
+    //verifica se o campo esta vazio
+    if ( numero.value.length == 0) {
+        window.alert('ERROR digite um numero!');
+    } else {
+        let n = Number(numero.value);
+        let contador = 1
+        gerar.innerHTML = '' //limpa o select antes de mostrar outra tabuada
+        while ( contador <= 10) {
+            let item = document.createElement('option')//cria um elemento dentro do select no html
+            item.text = `${n} X ${contador} = ${n*contador}`//cria a tabuada enquanto contador for verdadeiro
+            item.value = `gerar${contador}`
+            gerar.appendChild(item)
+           
+            contador++
         }
-        if (1 < f) {
-            //contagem crescente
-          for(let contador = i; contador <= f; contador += p) {
-            resultado.innerHTML += `${contador} - `
-            }  
-        } else{
-            //contagem regressiva
-            for (let contador = i; contador >= f; contador -= p)
-                resultado.innerHTML += `${contador} - `
-        }
-        
-        resultado.innerHTML += 'fim! \u{1FAE0}'
+        numero.value = ''
     }
 }

@@ -8,17 +8,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header><h1 id="mudar">Contagem</h1></header>
+    <header><h1 id="mudar">Tabuada</h1></header>
 
     <article>
-        <div id="hora" >
-            <p>inicio:  <input type="number" name="textoInicio" id="textoInicio"> </p>
-            <p>fim:    <input type="number" name="textoFim" id="textoFim"> </p>
-            <p>passo: <input type="number" name="textoPasso" id="textoPasso"> </p>
-            <p><input type="button" value="contagem" onclick="contar()"></p>
+        <div >
+            <p><label for="numero">Digite um número:</label> 
+                <input type="number" name="numero" id="numero"></p>
+                <p><input type="button" value="gerar tabuada" onclick="tabuada()"></p>
         </div>
         <div id="resultado">
-            a contagem vai aparecer aqui...
+            <select name="tabuada" id="criaTabuada" size="10">
+                <option> tabuada </option>
+            </select>
         </div>
         
     </article>
